@@ -1,0 +1,46 @@
+Explore the repository first (project docs, config, directory structure, existing models/schemas, services, routes/handlers, and tests) so your plan matches the codebase's actual architecture, naming conventions, and tooling.
+
+Generate a feature specification/implementation plan and a matching task checklist for the following feature:
+
+**Feature Slug:** `<FEATURE_SLUG>` (e.g. `user-audit-logging`)
+**Feature Description:**
+<FEATURE_DESCRIPTION>
+
+Create two files under `spec/pending/<FEATURE_SLUG>/`:
+1. `spec/pending/<FEATURE_SLUG>/plan.md`
+2. `spec/pending/<FEATURE_SLUG>/tasks.md`
+
+Follow these exact formats and conventions:
+
+---
+
+### Format 1: `plan.md`
+- **Title**: `# Plan: <Concise Feature Title>`
+- **Intro**: One short paragraph summarizing the end-to-end scope, affected entry points/APIs/UI, persistence, and async/real-time behavior.
+- **Numbered Sections** (separated by `---`), ordered from lowest-level dependencies up to verification, e.g.:
+  1. `## 1. Prerequisites & Configuration` (environment variables, defaults, external services, feature flags, if applicable)
+  2. `## 2. Data Model / Schema (<file path>)` (exact fields/columns, types, nullability, indexes, and a `> [!NOTE]` callout if a manual migration is required)
+  3. `## 3. Core Logic / Services / Utilities (<file path>)` (interfaces/types, method signatures, business rules, error-handling & resilience)
+  4. `## 4. API / UI / Integration Layer (<file path>)` (routes/handlers/components, validation, auth/permissions, events/notifications/docs)
+  5. `## N. Verification Plan` (exact test files to add or update, key test scenarios, and the repo's test/build/lint commands)
+- Be concrete and codebase-grounded: reference real file paths, symbol names, types, and patterns observed in the repo.
+
+---
+
+### Format 2: `tasks.md`
+- **Title**: `# Task List: <Concise Feature Title>`
+- **Grouped Checklists** mirroring the sections of `plan.md`:
+  - `## 1. <Section Name>`
+  - `- [ ] <Actionable task mentioning exact file path, symbol, endpoint, or migration>`
+  - ...
+  - Final section: `## N. Verification`
+    - `- [ ] Add/update unit or integration tests in \`<test-file>\` for ...`
+    - `- [ ] Run the test suite and verify all tests pass`
+    - `- [ ] Run the project build/typecheck and verify clean compilation`
+- Keep every checkbox item atomic, verifiable, and directly mapped to `plan.md` (do not invent unrelated refactors).
+
+---
+
+### Optional (for a project-wide completed-tasks log)
+If the repo tracks finished work in a `completed-tasks.md` table, also output a summary row template to append once done:
+`| <#> | <Feature Title & Key Components> | <YYYY-MM-DD> | <YYYY-MM-DD> | Done | \`spec/complete/<FEATURE_SLUG>/\` |`

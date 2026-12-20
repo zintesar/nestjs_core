@@ -15,7 +15,7 @@ const JWTKEY = IS_CRD_PLAIN ? process.env.JWTKEY : decrypt(process.env.JWTKEY)
         PassportModule,
         JwtModule.register({
             secret: JWTKEY,
-            signOptions: { expiresIn: process.env.TOKEN_EXPIRATION },
+            signOptions: { expiresIn: (process.env.TOKEN_EXPIRATION || '48h') as any },
         }),
     ],
     providers: [

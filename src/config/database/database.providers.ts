@@ -28,24 +28,22 @@ export const databaseProviders = [
         const sequelize = new Sequelize(config);
         sequelize.addModels(Object.values(models));
        //Check connection establish or not......
+            const isSqlite = config.dialect === 'sqlite';
+            const loggingdata = isSqlite
+                ? { DIALECT: config.dialect, STORAGE: config.storage }
+                : { HOST: config.host, PORT: config.port };
+            const dbLabel = isSqlite ? 'SQLite' : config.database;
+
             sequelize.authenticate()
             .then(function () {
-                const loggingdata = {
-                    HOST : config.host,
-                    PORT : config.port
-                }
-                console.log(loggingdata)
-                console.log(`${config.database} DB CONNECTED!`);
+                console.log(loggingdata);
+                console.log(`${dbLabel} DB CONNECTED!`);
             })
             .catch(function (err) {
-                const loggingdata = {
-                    HOST : config.host,
-                    PORT : config.port
-                }
-                console.log(loggingdata)
-                console.log(`${config.database} DB Connection Error !!`);
-                console.log(err)
-            })
+                console.log(loggingdata);
+                console.log(`${dbLabel} DB Connection Error !!`);
+                console.log(err);
+            });
 
         return sequelize
     }

@@ -1,0 +1,5 @@
+allowBuilds:
+  '@nestjs/core': false
+  '@parcel/watcher': false
+  '@scarf/scarf': false
+  sqlite3: true

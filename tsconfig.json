@@ -9,9 +9,16 @@
     "target": "es2017",
     "sourceMap": true,
     "outDir": "./dist",
+    "rootDir": "./src",
     "baseUrl": "./",
-    "incremental": true,
-
+    "incremental": false,
+    "ignoreDeprecations": "6.0",
+    "strict": false,
+    "noImplicitAny": false,
+    "strictNullChecks": false,
+    "strictPropertyInitialization": false,
+    "useUnknownInCatchVariables": false,
+    "skipLibCheck": true,
     "esModuleInterop": true,
     "paths": {
       "@helpers/*": [
@@ -19,6 +26,16 @@
       ],
       "@config/*": [
         "./src/config/*"
+      ],
+      "@middleware/*": [
+        "./src/middleware/*"
+      ],
+      "@models": [
+        "./src/models",
+        "./src/models/index"
+      ],
+      "@models/*": [
+        "./src/models/*"
       ]
     }
   }

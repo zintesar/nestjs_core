@@ -1,0 +1,15 @@
+Analyze this repository thoroughly by reading the actual source files (entry points, configs, routes/controllers, models/schemas, middleware/guards, background jobs, and build files)—do not guess or infer anything you haven't directly read.
+Then create a two-tier context setup at the repo root:
+1. `PROJECT_CONTEXT.md` (On-demand deep reference for devs & agents):
+   - Tech stack & runtime versions (from package.json / lockfiles / Dockerfile)
+   - Directory structure
+   - Complete module/feature map with actual verified routes, guards, and key behaviors
+   - Database models / schemas grouped by domain
+   - Request lifecycle, auth, error handling, response format, and background/async/cron/event flows
+   - Environment variable names and purposes (NEVER copy actual secrets or passwords)
+   - Build, test, and deployment commands
+2. `GEMINI.md` (Concise, always-on agent context, ~40–60 lines max):
+   - High-signal summary of the stack, conventions, path aliases, auth/security patterns, and key subsystems
+   - A pointer to `./PROJECT_CONTEXT.md` for the full route & model inventory
+   - Keep it lean so it doesn't bloat the context window on every turn
+Verify every file path, route, model, and symbol name against the codebase before writing, then summarize what you created.
